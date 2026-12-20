@@ -646,7 +646,7 @@ void GDMono::initialize() {
 #if !defined(APPLE_EMBEDDED_ENABLED)
 	// Check that the .NET assemblies directory exists before trying to use it.
 	if (!DirAccess::exists(GodotSharpDirs::get_api_assemblies_dir())) {
-		OS::get_singleton()->alert(vformat(RTR("Unable to find the .NET assemblies directory.\nMake sure the '%s' directory exists and contains the .NET assemblies."), GodotSharpDirs::get_api_assemblies_dir()), RTR(".NET assemblies not found"));
+		OS::get_singleton()->alert("FATAL: Unable to find the game libraries! (you know, the thing with the code in it?)\nYou may need to reinstall the game.", "Engine Error");
 		ERR_FAIL_MSG(".NET: Assemblies not found");
 	}
 #endif

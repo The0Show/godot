@@ -106,7 +106,7 @@
 #endif
 
 void OS_LinuxBSD::alert(const String &p_alert, const String &p_title) {
-	const char *message_programs[] = { "zenity", "kdialog", "Xdialog", "xmessage" };
+	const char *message_programs[] = { "kdialog", "zenity", "Xdialog", "xmessage" };
 
 	String path = get_environment("PATH");
 	Vector<String> path_elems = path.split(":", false);

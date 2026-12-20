@@ -2096,24 +2096,10 @@ Error Main::setup(const char *execpath, int argc, char *argv[], bool p_second_ph
 #ifdef TOOLS_ENABLED
 		editor = false;
 #else
-		String error_msg = "Error: Couldn't load project data at path \"" + (project_path == "." ? OS::get_singleton()->get_cwd() : project_path) + "\". Is the .pck file missing?\n\n";
-#if !defined(OVERRIDE_PATH_ENABLED) && !defined(TOOLS_ENABLED)
-		String exec_path = OS::get_singleton()->get_executable_path();
-		String exec_basename = exec_path.get_file().get_basename();
+		String error_msg = "FATAL: Couldn't load project data! :(\nIs the .pck file missing?\n\nCheck the log for more details.";
+		ERR_PRINT("FATAL: Couldn't load project data! Checked \"" + (project_path == "." ? OS::get_singleton()->get_cwd() : project_path) + "\".");
 
-		if (FileAccess::exists(old_cwd.path_join(exec_basename + ".pck"))) {
-			error_msg += "\"" + exec_basename + ".pck\" was found in the current working directory. To be able to load a project from the CWD, use the `disable_path_overrides=no` SCons option when compiling Godot.\n";
-		} else if (FileAccess::exists(old_cwd.path_join("project.godot"))) {
-			error_msg += "\"project.godot\" was found in the current working directory. To be able to load a project from the CWD, use the `disable_path_overrides=no` SCons option when compiling Godot.\n";
-		} else {
-			error_msg += "If you've renamed the executable, the associated .pck file should also be renamed to match the executable's name (without the extension).\n";
-		}
-#else
-		error_msg += "If you've renamed the executable, the associated .pck file should also be renamed to match the executable's name (without the extension).\n";
-#endif
-		ERR_PRINT(error_msg);
-
-		OS::get_singleton()->alert(error_msg);
+		OS::get_singleton()->alert(error_msg, "Engine Error");
 
 		goto error;
 #endif
@@ -2344,9 +2330,9 @@ Error Main::setup(const char *execpath, int argc, char *argv[], bool p_second_ph
 #ifdef TOOLS_ENABLED
 		if (!editor && !project_manager) {
 #endif
-			const String error_msg = "Error: Can't run project: no main scene defined in the project.\n";
+			const String error_msg = "FATAL: No main scene defined in the project. Maybe you should set one, silly!\n";
 			OS::get_singleton()->print("%s", error_msg.utf8().get_data());
-			OS::get_singleton()->alert(error_msg);
+			OS::get_singleton()->alert(error_msg, "Engine Error");
 			goto error;
 #ifdef TOOLS_ENABLED
 		}
